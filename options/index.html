@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stars Manager — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="options-container">
+    <div class="options-header">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="url(#sg)" stroke="none"/>
+        <defs><linearGradient id="sg" x1="2" y1="2" x2="22" y2="21"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#f97316"/></linearGradient></defs>
+      </svg>
+      <h1>Stars Manager Settings</h1>
+    </div>
+
+    <div class="options-card">
+      <label for="pat-input">GitHub Personal Access Token</label>
+      <p class="hint">Requires <code>public_repo</code> scope. <a href="https://github.com/settings/tokens/new?scopes=public_repo&description=Stars+Manager" target="_blank">Create a token →</a></p>
+      <input type="password" id="pat-input" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
+      <button id="save-btn" class="btn-primary">Save Token</button>
+      <div id="status-msg" class="status-msg" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
