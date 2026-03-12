@@ -435,8 +435,15 @@
 
       // In selection mode, clicking the card toggles its selection
       if (state.selectionMode) {
+        // Checkbox has its own change handler — prevent double-toggle
+        const cbWrap = card.querySelector('.card-checkbox-wrap');
+        if (cbWrap) {
+          cbWrap.addEventListener('click', (e) => e.stopPropagation());
+          cbWrap.querySelector('input').addEventListener('change', () => {
+            toggleSelection(repo.fullName);
+          });
+        }
         card.addEventListener('click', (e) => {
-          // Don't toggle if user clicked a link or action button
           if (e.target.closest('a') || e.target.closest('.cat-btn') || e.target.closest('.star-btn')) return;
           toggleSelection(repo.fullName);
         });
